@@ -13,6 +13,7 @@ class ContactCreate(BaseModel):
     company: Optional[str] = None
     job_title: Optional[str] = None
     status: str = "new"
+    revenue: Optional[float] = None
     notes: Optional[str] = None
 
 
@@ -24,6 +25,7 @@ class ContactUpdate(BaseModel):
     company: Optional[str] = None
     job_title: Optional[str] = None
     status: Optional[str] = None
+    revenue: Optional[float] = None
     notes: Optional[str] = None
 
 
@@ -37,6 +39,7 @@ class ContactResponse(BaseModel):
     company: Optional[str]
     job_title: Optional[str]
     status: str
+    revenue: Optional[float]
     notes: Optional[str]
     created_at: datetime
     updated_at: datetime

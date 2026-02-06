@@ -1,0 +1,7 @@
+:80 {
+    # API requests to backend
+    reverse_proxy /api/* backend:8000
+
+    # Everything else to frontend
+    reverse_proxy frontend:80
+}

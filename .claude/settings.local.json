@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:application.stitch.tech)",
+      "Bash(npx tsc:*)",
+      "Bash(python:*)",
+      "Bash(npm install:*)",
+      "Bash(npx shadcn@latest add chart:*)",
+      "Bash(npm run build:*)",
+      "Bash(. venv/bin/activate)",
+      "Bash(uvicorn main:app:*)",
+      "Bash(npm run dev:*)",
+      "Bash(source:*)",
+      "Bash(test:*)",
+      "Bash(git remote:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

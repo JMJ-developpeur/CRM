@@ -11,6 +11,7 @@ from models import User, Contact
 from seed import seed_data
 from routes.auth import router as auth_router
 from routes.contacts import router as contacts_router
+from routes.ai import router as ai_router
 
 
 @asynccontextmanager
@@ -37,6 +38,7 @@ app.add_middleware(
 
 app.include_router(auth_router)
 app.include_router(contacts_router)
+app.include_router(ai_router)
 
 
 @app.get("/api/health")

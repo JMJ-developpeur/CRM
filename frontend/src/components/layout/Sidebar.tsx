@@ -1,8 +1,9 @@
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, Users, Zap } from "lucide-react";
+import { LayoutDashboard, Kanban, Users, Zap } from "lucide-react";
 
 const navItems = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/pipeline", label: "Pipeline", icon: Kanban },
   { to: "/contacts", label: "Contacts", icon: Users },
 ];
 

@@ -7,27 +7,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import { useNavigate } from "react-router-dom";
 import type { Contact } from "@/lib/api";
-
-const statusColors: Record<string, string> = {
-  new: "bg-blue-100 text-blue-800",
-  contacted: "bg-yellow-100 text-yellow-800",
-  qualified: "bg-purple-100 text-purple-800",
-  proposal: "bg-orange-100 text-orange-800",
-  won: "bg-green-100 text-green-800",
-  lost: "bg-red-100 text-red-800",
-};
-
-const statusLabels: Record<string, string> = {
-  new: "Nouveau",
-  contacted: "Contacté",
-  qualified: "Qualifié",
-  proposal: "Proposition",
-  won: "Gagné",
-  lost: "Perdu",
-};
+import { statusColors, statusLabels } from "@/lib/constants";
 
 export function ContactsTable({ contacts }: { contacts: Contact[] }) {
+  const navigate = useNavigate();
+
   return (
     <div className="rounded-md border bg-card">
       <Table>
@@ -49,7 +35,11 @@ export function ContactsTable({ contacts }: { contacts: Contact[] }) {
             </TableRow>
           ) : (
             contacts.map((contact) => (
-              <TableRow key={contact.id}>
+              <TableRow
+                key={contact.id}
+                className="cursor-pointer hover:bg-muted/50"
+                onClick={() => navigate(`/contacts/${contact.id}`)}
+              >
                 <TableCell className="font-medium">
                   {contact.first_name} {contact.last_name}
                 </TableCell>

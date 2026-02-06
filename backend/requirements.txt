@@ -5,3 +5,4 @@ bcrypt==4.2.1
 python-multipart==0.0.20
 itsdangerous==2.2.0
 alembic==1.16.5
+anthropic>=0.34.0

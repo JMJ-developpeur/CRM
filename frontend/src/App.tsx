@@ -5,6 +5,8 @@ import { LoginPage } from "@/pages/LoginPage";
 import { RegisterPage } from "@/pages/RegisterPage";
 import { DashboardPage } from "@/pages/DashboardPage";
 import { ContactsPage } from "@/pages/ContactsPage";
+import { PipelinePage } from "@/pages/PipelinePage";
+import { ContactDetailPage } from "@/pages/ContactDetailPage";
 
 export default function App() {
   const { user, loading, login, register, logout } = useAuth();
@@ -27,7 +29,9 @@ export default function App() {
         />
         <Route element={<DashboardLayout user={user} loading={loading} onLogout={logout} />}>
           <Route path="/dashboard" element={<DashboardPage user={user!} />} />
+          <Route path="/pipeline" element={<PipelinePage />} />
           <Route path="/contacts" element={<ContactsPage />} />
+          <Route path="/contacts/:id" element={<ContactDetailPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>

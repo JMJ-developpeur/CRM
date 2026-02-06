@@ -56,6 +56,7 @@ export type Contact = {
   company: string | null;
   job_title: string | null;
   status: string;
+  revenue: number | null;
   notes: string | null;
   created_at: string;
   updated_at: string;
@@ -69,5 +70,6 @@ export type ContactInput = {
   company?: string;
   job_title?: string;
   status?: string;
+  revenue?: number;
   notes?: string;
 };

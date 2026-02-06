@@ -9,11 +9,12 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, Users, Zap } from "lucide-react";
+import { LayoutDashboard, Kanban, Users, Zap } from "lucide-react";
 import type { User } from "@/lib/api";
 
 const navItems = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/pipeline", label: "Pipeline", icon: Kanban },
   { to: "/contacts", label: "Contacts", icon: Users },
 ];
 
@@ -66,6 +67,27 @@ export function Header({
       </Sheet>
 
       <div className="flex-1" />
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 220 60"
+        className="h-8 w-auto"
+        aria-label="EPFL"
+      >
+        <rect width="220" height="60" rx="4" fill="#FF0000" />
+        <text
+          x="110"
+          y="42"
+          textAnchor="middle"
+          fontFamily="Arial, Helvetica, sans-serif"
+          fontWeight="bold"
+          fontSize="36"
+          fill="#FFFFFF"
+          letterSpacing="4"
+        >
+          EPFL
+        </text>
+      </svg>
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
